@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:assessment2526.ViewModels"
+             x:Class="assessment2526.Pages.SettingsPage"
+             x:DataType="viewmodels:SettingsViewModel"
+             Title="Settings &amp; Help"
+             BackgroundColor="{AppThemeBinding Light=#F6F4F1, Dark=#1B1B1B}">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="HeaderTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#1E1B16, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="SectionTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#2C2822, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="BodyText">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#4D463C, Dark=#D8D3CB}" />
+        </Style>
+        <Style TargetType="Label" x:Key="HintText">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#6B6357, Dark=#B7B2AA}" />
+        </Style>
+        <Style TargetType="Button" x:Key="PrimaryCta">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#1C62D6" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16">
+
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18"
+                    MaximumWidthRequest="760"
+                    HorizontalOptions="Fill">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{AppThemeBinding Light=#5DE0C6, Dark=#17343A}" Offset="0" />
+                        <GradientStop Color="{AppThemeBinding Light=#2F7BFF, Dark=#16233A}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Settings &amp; Help"
+                           Style="{StaticResource HeaderTitle}"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Adjust the app for readability and review how to use each feature."
+                           Style="{StaticResource BodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0"
+                    Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16"
+                    MaximumWidthRequest="760"
+                    HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Accessibility"
+                           Style="{StaticResource SectionTitle}"
+                           SemanticProperties.HeadingLevel="Level2" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Colour Theme"
+                               Style="{StaticResource BodyText}" />
+                        <Border StrokeThickness="0"
+                                Background="{AppThemeBinding Light=#E9EEF8, Dark=#2E2E2E}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,8">
+                            <Picker Title="Choose a theme"
+                                    ItemsSource="{Binding ThemeOptions}"
+                                    SelectedItem="{Binding SelectedTheme}"
+                                    SemanticProperties.Description="Theme selection"
+                                    SemanticProperties.Hint="Choose whether the app follows the device, stays light, or stays dark." />
+                        </Border>
+                        <Label Text="Theme changes apply immediately."
+                               Style="{StaticResource HintText}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Text Size"
+                               Style="{StaticResource BodyText}" />
+                        <Border StrokeThickness="0"
+                                Background="{AppThemeBinding Light=#E9EEF8, Dark=#2E2E2E}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,8">
+                            <Picker Title="Choose text size"
+                                    ItemsSource="{Binding TextSizeOptions}"
+                                    SelectedItem="{Binding SelectedTextSize}"
+                                    SemanticProperties.Description="Text size selection"
+                                    SemanticProperties.Hint="Choose a larger text size for easier reading across the main pages." />
+                        </Border>
+                        <Label Text="Text size updates across the main pages so labels, buttons, and instructions are easier to read."
+                               Style="{StaticResource HintText}" />
+                    </VerticalStackLayout>
+
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#EAF6F3, Dark=#20322F}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Preview"
+                                   Style="{StaticResource SectionTitle}" />
+                            <Label Text="TravelLog uses clear headings, large touch targets, and readable body text."
+                                   Style="{StaticResource BodyText}" />
+                            <Label Text="Screen readers can identify headings and important actions more clearly."
+                                   Style="{StaticResource HintText}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Button Text="Reset to Recommended Defaults"
+                            Style="{StaticResource PrimaryCta}"
+                            Command="{Binding ResetPreferencesCommand}"
+                            SemanticProperties.Description="Reset theme and text size to default values" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0"
+                    Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16"
+                    MaximumWidthRequest="760"
+                    HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="How To Use TravelLog"
+                           Style="{StaticResource SectionTitle}"
+                           SemanticProperties.HeadingLevel="Level2" />
+
+                    <Label Text="1. Tap New Entry on the home page to create a travel log item."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="2. Add a title and either type a location manually or use Use Current Location to fill it automatically."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="3. Attach a photo with Take Photo or Add Photo, then choose a date and write your notes."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="4. Record one voice note if you want an audio memory for the trip, then save the entry."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="5. Open any saved entry to edit it, delete it, read it aloud, or preview and remove saved media."
+                           Style="{StaticResource BodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0"
+                    Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16"
+                    MaximumWidthRequest="760"
+                    HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Permissions And Support"
+                           Style="{StaticResource SectionTitle}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="The app may ask for permission to use location, camera, photo library, microphone, vibration, and text-to-speech features."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="If a hardware feature is unavailable or permission is denied, the app shows a message instead of crashing."
+                           Style="{StaticResource BodyText}" />
+                    <Label Text="Voice recording is currently supported on Android devices."
+                           Style="{StaticResource HintText}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

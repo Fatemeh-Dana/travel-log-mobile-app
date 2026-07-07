@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:assessment2526.Models"
+             xmlns:viewmodels="clr-namespace:assessment2526.ViewModels"
+             x:Class="assessment2526.MainPage"
+             x:DataType="viewmodels:EntryListViewModel"
+             Title="Home"
+             BackgroundColor="{AppThemeBinding Light=#F6F4F1, Dark=#1B1B1B}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Help"
+                     Command="{Binding OpenSettingsCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="HeaderTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeHero}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#1E1B16, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="HeaderSubtitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#5F574B, Dark=#C9C5BE}" />
+        </Style>
+        <Style TargetType="Label" x:Key="SectionTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#2C2822, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="CardTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBodyLarge}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#1E1B16, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="CardMeta">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#6B6357, Dark=#C9C5BE}" />
+        </Style>
+        <Style TargetType="Button" x:Key="PrimaryCta">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#1C62D6" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="22,20"
+          RowSpacing="18">
+
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="18"
+                MaximumWidthRequest="980"
+                HorizontalOptions="Fill">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{AppThemeBinding Light=#5DE0C6, Dark=#17343A}" Offset="0" />
+                    <GradientStop Color="{AppThemeBinding Light=#2F7BFF, Dark=#16233A}" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="20"
+                  RowSpacing="10">
+                <Label Grid.Row="0"
+                       Grid.Column="0"
+                       Text="TravelLog"
+                       Style="{StaticResource HeaderTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Button Grid.Row="0"
+                        Grid.Column="1"
+                        Text="New Entry"
+                        Style="{StaticResource PrimaryCta}"
+                        Command="{Binding AddEntryCommand}"
+                        SemanticProperties.Description="Create a new travel entry"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start" />
+
+                <Label Grid.Row="1"
+                       Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       Text="Capture it. Remember it. Tell the story of every journey."
+                       Style="{StaticResource HeaderSubtitle}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,*"
+              RowSpacing="12"
+              MaximumWidthRequest="980"
+              HorizontalOptions="Fill">
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,Auto"
+                  ColumnSpacing="8">
+                <Label Grid.Column="0"
+                       Text="Recent entries"
+                       Style="{StaticResource SectionTitle}"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <Label Grid.Column="1"
+                       Text="{Binding Count, StringFormat='{0} entry'}"
+                       Style="{StaticResource CardMeta}"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"
+                       IsVisible="False">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding Count}" Value="1">
+                            <Setter Property="IsVisible" Value="True" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Label Grid.Column="1"
+                       Text="{Binding Count, StringFormat='{0} entries'}"
+                       Style="{StaticResource CardMeta}"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"
+                       IsVisible="True">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding Count}" Value="0">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding Count}" Value="1">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Grid>
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Entries}"
+                            SelectionMode="None"
+                            ItemSizingStrategy="MeasureAllItems">
+                <CollectionView.EmptyView>
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="No trips yet"
+                                   Style="{StaticResource CardTitle}" />
+                            <Label Text="Create your first entry to start your travel log."
+                                   Style="{StaticResource CardMeta}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TravelEntry">
+                        <Border StrokeThickness="0"
+                                Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14"
+                                Margin="0,6"
+                                SemanticProperties.Description="{Binding Title}"
+                                SemanticProperties.Hint="{Binding Location}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenEntryCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="6,Auto,*"
+                                  ColumnSpacing="12">
+                                <Border Grid.Column="0"
+                                        StrokeThickness="0"
+                                        Background="{AppThemeBinding Light=#B7EEE2, Dark=#1E3B44}"
+                                        StrokeShape="RoundRectangle 3"
+                                        WidthRequest="4"
+                                        Margin="0,4,0,4"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Fill" />
+
+                                <Border Grid.Column="1"
+                                        StrokeThickness="0"
+                                        Background="{AppThemeBinding Light=#E1F7F2, Dark=#243E45}"
+                                        StrokeShape="RoundRectangle 10"
+                                        WidthRequest="42"
+                                        HeightRequest="42"
+                                        VerticalOptions="Start"
+                                        HorizontalOptions="Start">
+                                    <Grid>
+                                        <Image Source="{Binding ThumbnailPath}"
+                                               Aspect="AspectFill"
+                                               IsVisible="{Binding HasThumbnail}" />
+                                        <Label Text="T"
+                                               FontSize="{DynamicResource FontSizeBodyLarge}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="{AppThemeBinding Light=#2F7BFF, Dark=#B5D7FF}"
+                                               IsVisible="True">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding HasThumbnail}" Value="True">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Grid>
+                                </Border>
+
+                                <Grid Grid.Column="2"
+                                      RowDefinitions="Auto,Auto"
+                                      RowSpacing="8">
+                                    <VerticalStackLayout Grid.Row="0"
+                                                         Spacing="4">
+                                        <Label Text="{Binding Title}"
+                                               Style="{StaticResource CardTitle}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1" />
+                                        <Label Text="{Binding Location}"
+                                               Style="{StaticResource HeaderSubtitle}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1" />
+                                    </VerticalStackLayout>
+
+                                    <Grid Grid.Row="1"
+                                          ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="6">
+                                        <Border Grid.Column="0"
+                                                StrokeThickness="0"
+                                                Background="{AppThemeBinding Light=#39BFA8, Dark=#7BCFC1}"
+                                                StrokeShape="Ellipse"
+                                                WidthRequest="6"
+                                                HeightRequest="6"
+                                                VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}"
+                                               Style="{StaticResource CardMeta}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

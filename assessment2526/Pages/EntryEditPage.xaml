@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:assessment2526.Models"
+             xmlns:viewmodels="clr-namespace:assessment2526.ViewModels"
+             x:Class="assessment2526.Pages.EntryEditPage"
+             x:Name="EntryEditRoot"
+             x:DataType="viewmodels:EntryEditViewModel"
+             Title="{Binding PageTitle}"
+             BackgroundColor="{AppThemeBinding Light=#F6F4F1, Dark=#1B1B1B}">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="FormTitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#1E1B16, Dark=White}" />
+        </Style>
+        <Style TargetType="Label" x:Key="FormSubtitle">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBodySmall}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#5F574B, Dark=#C9C5BE}" />
+        </Style>
+        <Style TargetType="Label" x:Key="FieldLabel">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBodySmall}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#3B352C, Dark=#E6E2DD}" />
+        </Style>
+        <Style TargetType="Button" x:Key="PrimaryCta">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#1C62D6" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style TargetType="Button" x:Key="SecondaryCta">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#1C62D6" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style TargetType="Button" x:Key="VoiceDeleteCta">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#C4463A" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="18"
+                        MaximumWidthRequest="760"
+                        HorizontalOptions="Fill">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="{AppThemeBinding Light=#5DE0C6, Dark=#17343A}" Offset="0" />
+                            <GradientStop Color="{AppThemeBinding Light=#2F7BFF, Dark=#16233A}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding PageTitle}"
+                               Style="{StaticResource FormTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="Capture the details while they are fresh."
+                               Style="{StaticResource FormSubtitle}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeThickness="0"
+                        Background="{AppThemeBinding Light=#F3F7FF, Dark=#262626}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16"
+                        MaximumWidthRequest="760"
+                        HorizontalOptions="Fill">
+                    <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Title"
+                           Style="{StaticResource FieldLabel}" />
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#F2F5F9, Dark=#2E2E2E}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <Entry Text="{Binding Title}"
+                               Placeholder="e.g. Weekend in Liverpool"
+                               SemanticProperties.Description="Travel entry title"
+                               BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Label Text="Location"
+                           Style="{StaticResource FieldLabel}" />
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#F2F5F9, Dark=#2E2E2E}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <Entry Text="{Binding Location}"
+                               Placeholder="e.g. Liverpool, UK"
+                               SemanticProperties.Description="Travel entry location"
+                               BackgroundColor="Transparent" />
+                    </Border>
+                    <Button Text="Use Current Location"
+                            Style="{StaticResource PrimaryCta}"
+                            Command="{Binding UseCurrentLocationCommand}"
+                            SemanticProperties.Description="Use the device location to fill the location field"
+                            HorizontalOptions="Fill" />
+
+                    <Label Text="Photo"
+                           Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                Text="Take Photo"
+                                Style="{StaticResource PrimaryCta}"
+                                Command="{Binding TakePhotoCommand}"
+                                SemanticProperties.Description="Open the camera and attach a photo"
+                                HorizontalOptions="Fill" />
+                        <Button Grid.Column="1"
+                                Text="Add Photo"
+                                Style="{StaticResource PrimaryCta}"
+                                Command="{Binding ChoosePhotoCommand}"
+                                SemanticProperties.Description="Choose a photo from the gallery"
+                                HorizontalOptions="Fill" />
+                    </Grid>
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#E6ECF6, Dark=#2A2A2A}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="8"
+                            IsVisible="{Binding HasPhotos}">
+                        <ScrollView Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout Spacing="8"
+                                                   BindableLayout.ItemsSource="{Binding Photos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:TravelPhoto">
+                                        <SwipeView>
+                                            <SwipeView.RightItems>
+                                                <SwipeItems Mode="Execute">
+                                                    <SwipeItem Text="Delete"
+                                                               BackgroundColor="#A9B0BC"
+                                                               Command="{Binding Source={x:Reference EntryEditRoot}, Path=BindingContext.RemovePhotoCommand}"
+                                                               CommandParameter="{Binding .}" />
+                                                </SwipeItems>
+                                            </SwipeView.RightItems>
+
+                                            <Border StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 10"
+                                                    Padding="4"
+                                                    Background="{AppThemeBinding Light=#D8E2F2, Dark=#373737}">
+                                                <Grid WidthRequest="100"
+                                                      HeightRequest="100">
+                                                    <Image Source="{Binding FilePath}"
+                                                           Aspect="AspectFill"
+                                                           WidthRequest="100"
+                                                           HeightRequest="100">
+                                                        <Image.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding Source={x:Reference EntryEditRoot}, Path=BindingContext.OpenPhotoCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Image.GestureRecognizers>
+                                                    </Image>
+                                                    <Border StrokeThickness="1"
+                                                            Stroke="{AppThemeBinding Light=#D5D9E2, Dark=#5A5F69}"
+                                                            BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2B2F36}"
+                                                            StrokeShape="RoundRectangle 6"
+                                                            WidthRequest="12"
+                                                            HeightRequest="12"
+                                                            HorizontalOptions="End"
+                                                            VerticalOptions="Start"
+                                                            TranslationX="2"
+                                                            TranslationY="-2">
+                                                        <Border.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding Source={x:Reference EntryEditRoot}, Path=BindingContext.RemovePhotoCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Border.GestureRecognizers>
+                                                        <Label Text="x"
+                                                               FontSize="{DynamicResource FontSizeTiny}"
+                                                               HorizontalTextAlignment="Center"
+                                                               VerticalTextAlignment="Center"
+                                                               TextColor="{AppThemeBinding Light=#444A55, Dark=#D2D7E0}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </SwipeView>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+                    </Border>
+
+                    <Label Text="Date"
+                           Style="{StaticResource FieldLabel}" />
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#F2F5F9, Dark=#2E2E2E}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,8">
+                        <DatePicker Date="{Binding Date}"
+                                    Format="dd/MM/yyyy"
+                                    BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Label Text="Notes"
+                           Style="{StaticResource FieldLabel}" />
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light=#F2F5F9, Dark=#2E2E2E}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <Editor Text="{Binding Notes}"
+                                AutoSize="TextChanges"
+                                Placeholder="Write what happened..."
+                                HeightRequest="140"
+                                SemanticProperties.Description="Travel entry notes"
+                                BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Border Stroke="{AppThemeBinding Light=#D3DEEF, Dark=#3A4C66}"
+                            StrokeThickness="1"
+                            Background="{AppThemeBinding Light=#EEF3FB, Dark=#222B38}"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="12">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="10">
+                                <Border Grid.Column="0"
+                                        StrokeThickness="0"
+                                        Background="{AppThemeBinding Light=#1C62D6, Dark=#6FA2FF}"
+                                        StrokeShape="RoundRectangle 8"
+                                        WidthRequest="8"
+                                        HeightRequest="42"
+                                        VerticalOptions="Start" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2">
+                                    <Label Text="Voice Note"
+                                           FontSize="{DynamicResource FontSizeBodySmall}"
+                                           FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=#2A3446, Dark=#DFE7F7}" />
+                                    <Label Text="One recording per entry for stable performance."
+                                           FontSize="{DynamicResource FontSizeCaption}"
+                                           TextColor="{AppThemeBinding Light=#5A6477, Dark=#A9B6CC}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*,*"
+                                  ColumnSpacing="10">
+                                <Button Grid.Column="0"
+                                        Text="{Binding RecordButtonText}"
+                                        Style="{StaticResource PrimaryCta}"
+                                        Command="{Binding ToggleRecordingCommand}"
+                                        IsEnabled="{Binding CanRecord}"
+                                        SemanticProperties.Description="Start or stop recording a voice note"
+                                        HorizontalOptions="Fill" />
+                                <Button Grid.Column="1"
+                                        Text="Preview Voice"
+                                        Style="{StaticResource SecondaryCta}"
+                                        Command="{Binding PlayAudioCommand}"
+                                        IsEnabled="{Binding HasAudio}"
+                                        SemanticProperties.Description="Play the saved voice note"
+                                        HorizontalOptions="Fill" />
+                                <Button Grid.Column="2"
+                                        Text="Delete"
+                                        Style="{StaticResource VoiceDeleteCta}"
+                                        Command="{Binding DeleteAudioCommand}"
+                                        IsEnabled="{Binding HasAudio}"
+                                        SemanticProperties.Description="Delete the saved voice note"
+                                        HorizontalOptions="Fill" />
+                            </Grid>
+
+                            <Label Text="Saved voice note is ready to preview."
+                                   IsVisible="{Binding HasAudio}"
+                                   FontSize="{DynamicResource FontSizeCaption}"
+                                   TextColor="{AppThemeBinding Light=#3F5A8A, Dark=#A8C2FF}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Button Text="Save Entry"
+                            Style="{StaticResource PrimaryCta}"
+                            Command="{Binding SaveCommand}"
+                            SemanticProperties.Description="Save this travel entry"
+                            HorizontalOptions="Fill" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid IsVisible="{Binding IsGettingLocation}"
+              BackgroundColor="#66000000"
+              InputTransparent="False">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="12">
+                <ActivityIndicator IsRunning="{Binding IsGettingLocation}"
+                                   IsVisible="{Binding IsGettingLocation}"
+                                   WidthRequest="48"
+                                   HeightRequest="48"
+                                   Color="#1C62D6" />
+                <Label Text="Loading..."
+                       FontSize="{DynamicResource FontSizeBody}"
+                       HorizontalTextAlignment="Center"
+                       TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+
+</ContentPage>
